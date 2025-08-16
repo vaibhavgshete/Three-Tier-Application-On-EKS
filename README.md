@@ -358,7 +358,7 @@ Created the following manifests:
 
 - Create policy on aws: `aws iam create-policy --policy-name AWSLoadBalancerControllerIAMPolicy --policy-document file://iam_policy.json`
 
-- Allow to assume IAM role: `eksctl utils associate-iam-oidc-provider --region=us-west-2 --cluster=three-tier-cluster --approve`
+- Allow to assume IAM role: `eksctl utils associate-iam-oidc-provider --region=us-east-2 --cluster=three-tier-cluster --approve`
 
 - Create IAM Service Account which will assume IAM role to which we apply iam_policy: `eksctl create iamserviceaccount --cluster=three-tier-cluster --namespace=kube-system --name=aws-load-balancer-controller --role-name AmazonEKSLoadBalancerControllerRole --attach-policy-arn=arn:aws:iam::626072240565:policy/AWSLoadBalancerControllerIAMPolicy --approve --region=us-east-1`
 
